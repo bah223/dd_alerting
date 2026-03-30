@@ -1,0 +1,424 @@
+# Merchant configurations
+# Мерчанты на контроле с time-based мониторингом
+#
+# ГРУППЫ:
+#   - critical: проверка каждые 5 минут, алерт 5/10 мин, изменение 30%
+#   - normal: проверка каждые 30 минут, алерт 1 час, эскалация +1 час
+#
+# Файл: dd_alerting/rules_config/merchants.yaml
+
+merchants:
+  # ============================================================
+  # CRITICAL: Ключевые мерчанты
+  # Проверка: каждые 5 минут
+  # Алерт: нет трафика 5 мин (день) / 10 мин (ночь)
+  # + Изменение трафика ±30%
+  # ============================================================
+  
+  - sa_id: SA235091334280921088
+    name: "WhiteBird"
+    priority: critical
+    group: critical
+    check_interval: 5m
+    enabled: true
+    
+    alerts:
+      - type: no_traffic
+        enabled: true
+        day_timeframe: 5m
+        night_timeframe: 10m
+        notify:
+          - telegram
+        severity: critical
+      
+      - type: traffic_change
+        enabled: true
+        change_percent: 30
+        direction: both
+        compare_window: 1h
+        active_hours_start: 9
+        active_hours_end: 21
+        notify:
+          - telegram
+        severity: warning
+    
+    notify_default:
+      - telegram
+    
+    tags:
+      - critical
+      - key_merchant
+
+  - sa_id: SA254116064560300032
+    name: "Swoosh"
+    priority: critical
+    group: critical
+    check_interval: 5m
+    enabled: true
+    
+    alerts:
+      - type: no_traffic
+        enabled: true
+        day_timeframe: 5m
+        night_timeframe: 10m
+        notify:
+          - telegram
+        severity: critical
+      
+      - type: traffic_change
+        enabled: true
+        change_percent: 30
+        direction: both
+        compare_window: 1h
+        active_hours_start: 9
+        active_hours_end: 21
+        notify:
+          - telegram
+        severity: warning
+    
+    notify_default:
+      - telegram
+    
+    tags:
+      - critical
+      - key_merchant
+
+  - sa_id: SA257439978464100352
+    name: "Pagsmile"
+    priority: critical
+    group: critical
+    check_interval: 5m
+    enabled: true
+    
+    alerts:
+      - type: no_traffic
+        enabled: true
+        day_timeframe: 5m
+        night_timeframe: 10m
+        notify:
+          - telegram
+        severity: critical
+      
+      - type: traffic_change
+        enabled: true
+        change_percent: 30
+        direction: both
+        compare_window: 1h
+        active_hours_start: 9
+        active_hours_end: 21
+        notify:
+          - telegram
+        severity: warning
+    
+    notify_default:
+      - telegram
+    
+    tags:
+      - critical
+      - key_merchant
+
+  - sa_id: SA286906731631951872
+    name: "Donatepay"
+    priority: critical
+    group: critical
+    check_interval: 5m
+    enabled: true
+    
+    alerts:
+      - type: no_traffic
+        enabled: true
+        day_timeframe: 5m
+        night_timeframe: 10m
+        notify:
+          - telegram
+        severity: critical
+      
+      - type: traffic_change
+        enabled: true
+        change_percent: 30
+        direction: both
+        compare_window: 1h
+        active_hours_start: 9
+        active_hours_end: 21
+        notify:
+          - telegram
+        severity: warning
+    
+    notify_default:
+      - telegram
+    
+    tags:
+      - critical
+      - key_merchant
+
+  # ============================================================
+  # NORMAL: Остальные мерчанты
+  # Проверка: каждые 30 минут
+  # Алерт: нет трафика 1 час
+  # Эскалация: +1 час (нет 2ч, нет 3ч...)
+  # ============================================================
+  
+  - sa_id: SA249913969955192832
+    name: "M Bulak"
+    priority: normal
+    group: normal
+    check_interval: 30m
+    enabled: true
+    
+    alerts:
+      - type: no_traffic
+        enabled: true
+        day_timeframe: 30m
+        night_timeframe: 1h
+        escalation: true
+        escalation_step: 1h
+        notify:
+          - telegram
+        severity: warning
+    
+    notify_default:
+      - telegram
+    
+    tags:
+      - normal
+
+  - sa_id: SA256783001077563392
+    name: "Memealerts"
+    priority: normal
+    group: normal
+    check_interval: 30m
+    enabled: true
+    
+    alerts:
+      - type: no_traffic
+        enabled: true
+        day_timeframe: 1h
+        night_timeframe: 1h
+        escalation: true
+        escalation_step: 1h
+        notify:
+          - telegram
+        severity: warning
+    
+    notify_default:
+      - telegram
+    
+    tags:
+      - normal
+
+  - sa_id: SA279281142980833280
+    name: "Aimo"
+    priority: normal
+    group: normal
+    check_interval: 30m
+    enabled: true
+    
+    alerts:
+      - type: no_traffic
+        enabled: true
+        day_timeframe: 1h
+        night_timeframe: 1h
+        escalation: true
+        escalation_step: 1h
+        notify:
+          - telegram
+        severity: warning
+    
+    notify_default:
+      - telegram
+    
+    tags:
+      - normal
+
+  - sa_id: SA272693945070649344
+    name: "Yuframe"
+    priority: normal
+    group: normal
+    check_interval: 30m
+    enabled: true
+    
+    alerts:
+      - type: no_traffic
+        enabled: true
+        day_timeframe: 1h
+        night_timeframe: 1h
+        escalation: true
+        escalation_step: 1h
+        notify:
+          - telegram
+        severity: warning
+    
+    notify_default:
+      - telegram
+    
+    tags:
+      - normal
+
+  - sa_id: SA270489098103685120
+    name: "Dukpay BufBuf"
+    priority: normal
+    group: normal
+    check_interval: 30m
+    enabled: true
+    
+    alerts:
+      - type: no_traffic
+        enabled: true
+        day_timeframe: 1h
+        night_timeframe: 1h
+        escalation: true
+        escalation_step: 1h
+        notify:
+          - telegram
+        severity: warning
+    
+    notify_default:
+      - telegram
+    
+    tags:
+      - normal
+
+  - sa_id: SA274504355721764864
+    name: "Boys&Books"
+    priority: normal
+    group: normal
+    check_interval: 30m
+    enabled: true
+    
+    alerts:
+      - type: no_traffic
+        enabled: true
+        day_timeframe: 1h
+        night_timeframe: 1h
+        escalation: true
+        escalation_step: 1h
+        notify:
+          - telegram
+        severity: warning
+    
+    notify_default:
+      - telegram
+    
+    tags:
+      - normal
+
+# ============================================================
+# PROVIDERS: Платёжные партнеры
+# Мониторинг по service name в Datadog
+# ============================================================
+
+providers:
+  # ============================================================
+  # CRITICAL PROVIDERS: Основные провайдеры
+  # Проверка: каждые 5 минут
+  # Алерт: нет трафика 5 мин + изменение ±30%
+  # ============================================================
+  
+  - service_name: "partner-moneta-adapter"
+    name: "Moneta"
+    priority: critical
+    enabled: true
+    
+    alerts:
+      - type: no_traffic
+        enabled: true
+        timeframe: 5m
+        notify:
+          - telegram
+        severity: critical
+      
+      - type: traffic_change
+        enabled: true
+        change_percent: 30
+        direction: both
+        compare_window: 1h
+        notify:
+          - telegram
+        severity: warning
+    
+    tags:
+      - provider
+      - critical
+
+  - service_name: "partner-sber-adapter"
+    name: "Sber"
+    priority: critical
+    enabled: true
+    
+    alerts:
+      - type: no_traffic
+        enabled: true
+        timeframe: 5m
+        notify:
+          - telegram
+        severity: critical
+      
+      - type: traffic_change
+        enabled: true
+        change_percent: 30
+        direction: both
+        compare_window: 1h
+        notify:
+          - telegram
+        severity: warning
+    
+    tags:
+      - provider
+      - critical
+
+  # ============================================================
+  # LOW PRIORITY PROVIDERS: Редкий трафик
+  # Проверка: каждые 30 минут
+  # Алерт: нет трафика 2 часа
+  # ============================================================
+  
+  - service_name: "partner-plat-konstruktor-adapter"
+    name: "PlatKonstruktor"
+    priority: low
+    enabled: true
+    
+    alerts:
+      - type: no_traffic
+        enabled: true
+        timeframe: 2h
+        notify:
+          - telegram
+        severity: warning
+    
+    tags:
+      - provider
+      - low_priority
+
+  - service_name: "partner-durianpay-adapter"
+    name: "DurianPay"
+    priority: low
+    enabled: true
+    
+    alerts:
+      - type: no_traffic
+        enabled: true
+        timeframe: 2h
+        notify:
+          - telegram
+        severity: warning
+    
+    tags:
+      - provider
+      - low_priority
+
+  - service_name: "partner-uzum-adapter"
+    name: "Uzum"
+    priority: low
+    enabled: true
+    
+    alerts:
+      - type: no_traffic
+        enabled: true
+        timeframe: 2h
+        notify:
+          - telegram
+        severity: warning
+    
+    tags:
+      - provider
+      - low_priority

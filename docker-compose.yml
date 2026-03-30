@@ -1,0 +1,43 @@
+services:
+  alerting:
+    build: .
+    container_name: dd_alerting
+    restart: unless-stopped
+    env_file:
+      - .env
+    volumes:
+      - ./data:/app/data
+      - ./rules_config:/app/rules_config
+      - ./logs:/app/logs
+    ports:
+      - "8000:8000"
+    depends_on:
+      - redis
+    networks:
+      - alerting_net
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  redis:
+    image: redis:7-alpine
+    container_name: dd_alerting_redis
+    restart: unless-stopped
+    volumes:
+      - redis_data:/data
+    networks:
+      - alerting_net
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+
+networks:
+  alerting_net:
+    driver: bridge
+
+volumes:
+  redis_data:

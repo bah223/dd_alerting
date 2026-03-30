@@ -1,0 +1,513 @@
+# Global alerting rules
+# These rules apply system-wide or to specific targets
+
+rules:
+  # ============================================================
+  # NO TRAFFIC RULES
+  # ============================================================
+  
+  - id: global_no_traffic
+    name: Global No Traffic Alert
+    type: no_traffic
+    enabled: false  # Enable when needed
+    description: Alert when no logs are received from any source
+    timeframe: 30m
+    notify:
+      - slack
+      - telegram
+    tags:
+      - global
+      - no_traffic
+    severity: warning
+    cooldown_minutes: 30
+
+  # ============================================================
+  # ERROR SPIKE RULES
+  # ============================================================
+  
+  - id: global_error_spike
+    name: Global Error Spike
+    type: error_spike
+    enabled: true
+    description: Alert on high error rate across all services
+    threshold: 50
+    timeframe: 15m
+    notify:
+      - slack
+    tags:
+      - global
+      - errors
+    severity: warning
+    cooldown_minutes: 15
+
+  - id: critical_errors
+    name: Critical Errors
+    type: specific_error
+    enabled: true
+    description: Alert on critical error patterns
+    error_patterns:
+      - "FATAL"
+      - "OutOfMemory"
+      - "Connection refused"
+      - "Database connection failed"
+    threshold: 1
+    timeframe: 5m
+    notify:
+      - slack
+      - telegram
+    tags:
+      - critical
+      - errors
+    severity: critical
+    cooldown_minutes: 5
+
+  # ============================================================
+  # PAYMENT SPECIFIC RULES
+  # ============================================================
+  
+  - id: payment_timeout
+    name: Payment Timeout Errors
+    type: specific_error
+    enabled: true
+    description: Alert on payment processing timeouts
+    error_patterns:
+      - "timeout"
+      - "Timeout"
+      - "TIMEOUT"
+      - "request timed out"
+    threshold: 5
+    timeframe: 10m
+    notify:
+      - slack
+    tags:
+      - payments
+      - timeout
+    severity: warning
+    cooldown_minutes: 15
+
+  - id: payment_declined
+    name: Payment Declined Spike
+    type: specific_error
+    enabled: true
+    description: Alert when many payments are being declined
+    error_patterns:
+      - "payment declined"
+      - "transaction declined"
+      - "insufficient funds"
+    threshold: 20
+    timeframe: 15m
+    notify:
+      - slack
+    tags:
+      - payments
+      - declined
+    severity: warning
+    cooldown_minutes: 20
+
+  # ============================================================
+  # CUSTOM QUERY RULES
+  # ============================================================
+  
+  - id: custom_intent_failures
+    name: Intent Creation Failures
+    type: custom_query
+    enabled: true
+    description: Monitor intent creation failures
+    query: '"Failed to create intent" OR "intent creation error"'
+    threshold: 3
+    timeframe: 15m
+    notify:
+      - slack
+    tags:
+      - intents
+      - errors
+    severity: warning
+    cooldown_minutes: 15
+
+  # ============================================================
+  # PROVIDER-SPECIFIC RULES
+  # Алерты по партнерским адаптерам
+  # ============================================================
+  
+  - id: provider_moneta_errors
+    name: Moneta Adapter Errors
+    type: error_spike
+    enabled: true
+    service: partner-moneta-adapter
+    description: Ошибки в Moneta адаптере (SBP, депозиты, выплаты)
+    threshold: 5
+    timeframe: 10m
+    notify:
+      - telegram
+    tags:
+      - provider
+      - moneta
+      - sbp
+    severity: critical
+    cooldown_minutes: 10
+
+  - id: provider_sber_errors
+    name: Sberbank Adapter Errors
+    type: error_spike
+    enabled: true
+    service: partner-sber-adapter
+    description: Ошибки в Sberbank адаптере
+    threshold: 5
+    timeframe: 10m
+    notify:
+      - telegram
+    tags:
+      - provider
+      - sberbank
+      - sbp
+    severity: critical
+    cooldown_minutes: 10
+
+  - id: provider_plat_konstruktor_errors
+    name: ПлатКонструктор Errors
+    type: error_spike
+    enabled: true
+    service: partner-plat-konstruktor-adapter
+    description: Ошибки в ПлатКонструктор адаптере
+    threshold: 3
+    timeframe: 15m
+    notify:
+      - telegram
+    tags:
+      - provider
+      - plat-konstruktor
+      - sbp
+    severity: critical
+    cooldown_minutes: 15
+
+  - id: provider_tbank_errors
+    name: TBank Transfer Errors
+    type: error_spike
+    enabled: false  # DISABLED along with provider
+    service: client-tbank-xfer-adapter
+    description: Ошибки в TBank Transfer (P2P) - DISABLED
+    threshold: 5
+    timeframe: 10m
+    notify:
+      - telegram
+    tags:
+      - provider
+      - tbank
+      - transfer
+    severity: critical
+    cooldown_minutes: 10
+
+  - id: provider_uzum_errors
+    name: Uzum Adapter Errors
+    type: error_spike
+    enabled: true
+    service: partner-uzum-adapter
+    description: Ошибки в Uzum адаптере (Узбекистан)
+    threshold: 3
+    timeframe: 30m
+    notify:
+      - telegram
+    tags:
+      - provider
+      - uzum
+      - uzbekistan
+    severity: warning
+    cooldown_minutes: 30
+
+  - id: provider_durianpay_errors
+    name: DurianPay Adapter Errors
+    type: error_spike
+    enabled: true
+    service: partner-durianpay-adapter
+    description: Ошибки в DurianPay адаптере (Индонезия)
+    threshold: 3
+    timeframe: 30m
+    notify:
+      - telegram
+    tags:
+      - provider
+      - durianpay
+      - indonesia
+    severity: warning
+    cooldown_minutes: 30
+
+  # ============================================================
+  # LATENCY RULES
+  # Алерты на медленные эндпоинты
+  # ============================================================
+
+  - id: latency_intents_slow
+    name: Slow Intent Creation
+    type: latency
+    enabled: true
+    service: processing
+    description: Intent creation is slow (baseline P95 = 0.71s)
+    query: 'service:processing @http.url_details.path:"/api/v1/intents" @duration:>2000000000'
+    threshold: 5
+    timeframe: 10m
+    notify:
+      - slack
+    tags:
+      - latency
+      - intents
+      - processing
+    severity: warning
+    cooldown_minutes: 15
+
+  - id: latency_transactions_slow
+    name: Slow Transaction Processing
+    type: latency
+    enabled: true
+    service: processing
+    description: Transaction processing is slow (baseline P95 = 0.67s)
+    query: 'service:processing @http.url_details.path:"/api/v2/transactions" @duration:>2000000000'
+    threshold: 5
+    timeframe: 10m
+    notify:
+      - slack
+    tags:
+      - latency
+      - transactions
+      - processing
+    severity: warning
+    cooldown_minutes: 15
+
+  - id: latency_disbursement_check_critical
+    name: Disbursement Check Extremely Slow
+    type: latency
+    enabled: true
+    service: processing
+    description: Disbursement check taking too long (baseline P95 = 13.3s!)
+    query: 'service:processing @http.url_details.path:"/api/v1/disbursements/check" @duration:>30000000000'
+    threshold: 3
+    timeframe: 15m
+    notify:
+      - telegram
+    tags:
+      - latency
+      - disbursement
+      - critical
+    severity: critical
+    cooldown_minutes: 20
+
+  - id: latency_moneta_sbp_slow
+    name: Moneta SBP Payment Slow
+    type: latency
+    enabled: true
+    service: partner-moneta-adapter
+    description: Moneta SBP payment is slow (baseline P95 = 0.47s)
+    query: 'service:partner-moneta-adapter @http.url_details.path:"/api/v1/partner/payment/sbp" @duration:>1500000000'
+    threshold: 5
+    timeframe: 10m
+    notify:
+      - telegram
+    tags:
+      - latency
+      - moneta
+      - sbp
+    severity: warning
+    cooldown_minutes: 15
+
+  - id: latency_moneta_pam_slow
+    name: Moneta PAM Disbursement Extremely Slow
+    type: latency
+    enabled: true
+    service: partner-moneta-adapter
+    description: Moneta PAM disbursement critical slow (baseline P95 = 13.3s!)
+    query: 'service:partner-moneta-adapter @http.url_details.path:"/api/v1/partner/disbursement/sbp/pam" @duration:>30000000000'
+    threshold: 3
+    timeframe: 15m
+    notify:
+      - telegram
+    tags:
+      - latency
+      - moneta
+      - disbursement
+      - critical
+    severity: critical
+    cooldown_minutes: 20
+
+  - id: latency_tbank_transfer_check
+    name: TBank Transfer Check Slow
+    type: latency
+    enabled: false  # DISABLED along with provider
+    service: client-tbank-xfer-adapter
+    description: TBank transfer check slow (baseline P95 = 1.32s) - DISABLED
+    query: 'service:client-tbank-xfer-adapter @http.url_details.path:"/v3/transfer/check" @duration:>5000000000'
+    threshold: 3
+    timeframe: 10m
+    notify:
+      - telegram
+    tags:
+      - latency
+      - tbank
+      - transfer
+    severity: warning
+    cooldown_minutes: 15
+
+  - id: latency_sber_sbp_slow
+    name: Sberbank SBP Payment Slow
+    type: latency
+    enabled: true
+    service: partner-sber-adapter
+    description: Sberbank SBP payment is slow (baseline P95 = 0.31s)
+    query: 'service:partner-sber-adapter @http.url_details.path:"/api/v1/partner/sbp" @duration:>1000000000'
+    threshold: 5
+    timeframe: 10m
+    notify:
+      - telegram
+    tags:
+      - latency
+      - sberbank
+      - sbp
+    severity: warning
+    cooldown_minutes: 15
+
+  # ============================================================
+  # WEBHOOK FAILURE RULES
+  # Алерты на проблемы с вебхуками
+  # ============================================================
+
+  - id: webhook_moneta_deposit_failures
+    name: Moneta Deposit Webhook Failures
+    type: specific_error
+    enabled: true
+    service: partner-moneta-adapter
+    description: Ошибки в вебхуках депозитов Moneta
+    error_patterns:
+      - "webhook failed"
+      - "callback error"
+      - "deposit webhook error"
+    threshold: 3
+    timeframe: 10m
+    notify:
+      - telegram
+    tags:
+      - webhook
+      - moneta
+      - deposit
+    severity: critical
+    cooldown_minutes: 10
+
+  - id: webhook_sber_failures
+    name: Sberbank Webhook Failures
+    type: specific_error
+    enabled: true
+    service: partner-sber-adapter
+    description: Ошибки в вебхуках Sberbank
+    error_patterns:
+      - "webhook failed"
+      - "callback error"
+      - "partner webhook error"
+    threshold: 3
+    timeframe: 10m
+    notify:
+      - telegram
+    tags:
+      - webhook
+      - sberbank
+    severity: critical
+    cooldown_minutes: 10
+
+  - id: callback_service_errors
+    name: Callback Service Errors
+    type: error_spike
+    enabled: true
+    service: callback-service
+    description: Ошибки в сервисе колбэков
+    threshold: 5
+    timeframe: 5m
+    notify:
+      - telegram
+    tags:
+      - callback
+      - critical
+    severity: critical
+    cooldown_minutes: 5
+
+  # ============================================================
+  # CORE SERVICES RULES
+  # Алерты на базовые сервисы
+  # ============================================================
+
+  - id: processing_no_traffic
+    name: Processing No Traffic
+    type: no_traffic
+    enabled: true
+    service: processing
+    description: Нет трафика в processing сервисе
+    timeframe: 3m
+    notify:
+      - telegram
+    tags:
+      - core
+      - processing
+      - critical
+    severity: critical
+    cooldown_minutes: 5
+
+  - id: balance_service_errors
+    name: Balance Service Errors
+    type: error_spike
+    enabled: true
+    service: balance
+    description: Ошибки в сервисе балансов
+    threshold: 5
+    timeframe: 15m
+    notify:
+      - slack
+    tags:
+      - core
+      - balance
+    severity: warning
+    cooldown_minutes: 15
+
+  - id: fx_rate_errors
+    name: FX Rate Service Errors
+    type: error_spike
+    enabled: true
+    service: foreign-exchange
+    description: Ошибки в сервисе курсов валют
+    threshold: 5
+    timeframe: 15m
+    notify:
+      - slack
+    tags:
+      - core
+      - fx
+      - rates
+    severity: warning
+    cooldown_minutes: 15
+
+  - id: tokenization_errors
+    name: Tokenization Service Errors
+    type: error_spike
+    enabled: true
+    service: tokenization
+    description: Ошибки в сервисе токенизации
+    threshold: 3
+    timeframe: 10m
+    notify:
+      - telegram
+    tags:
+      - core
+      - tokenization
+      - pci
+    severity: critical
+    cooldown_minutes: 10
+
+  - id: reconciliation_errors
+    name: Reconciliation Errors
+    type: error_spike
+    enabled: true
+    service: reconciliation
+    description: Ошибки в сервисе реконсиляции
+    threshold: 10
+    timeframe: 30m
+    notify:
+      - slack
+    tags:
+      - core
+      - reconciliation
+    severity: warning
+    cooldown_minutes: 30

@@ -1,0 +1,269 @@
+Status,Date,Host,Service,Message
+warn,Mar 20 00:39:57.058,i-0ad75d2039591ce63,processing,Timeout on route 266583326772834304 → switching to next route
+warn,Mar 20 00:39:56.268,i-0ad75d2039591ce63,processing,Timeout on route 261504726101065728 → switching to next route
+warn,Mar 20 00:39:51.666,i-0ad75d2039591ce63,processing,Error initiating sbp request for payment 293136396067516416
+error,Mar 20 00:39:51.665,i-0c448689f9708b0d3,partner-moneta-adapter,Error message: Error making init request
+warn,Mar 20 00:39:51.665,i-0c448689f9708b0d3,partner-moneta-adapter,Error making init request
+warn,Mar 20 00:39:51.665,i-0c448689f9708b0d3,partner-moneta-adapter,Proxy attempt 2 failed for secretKey: ech@zesta.kz-87330702
+warn,Mar 20 00:39:49.321,i-0ad75d2039591ce63,processing,Timeout on route 261504726101065728 → switching to next route
+warn,Mar 20 00:39:49.259,i-0c448689f9708b0d3,partner-moneta-adapter,Proxy attempt 1 failed for secretKey: ech@zesta.kz-87330702
+warn,Mar 20 00:39:46.804,i-0c448689f9708b0d3,partner-moneta-adapter,Primary execution failed for secretKey: ech@zesta.kz-87330702
+warn,Mar 20 00:39:46.725,i-0ad75d2039591ce63,processing,Error initiating sbp request for payment 293136348881596416
+error,Mar 20 00:39:46.724,i-0c448689f9708b0d3,partner-moneta-adapter,Error message: Error making init request
+warn,Mar 20 00:39:46.723,i-0c448689f9708b0d3,partner-moneta-adapter,Error making init request
+warn,Mar 20 00:39:46.723,i-0c448689f9708b0d3,partner-moneta-adapter,Proxy attempt 2 failed for secretKey: ech@zesta.kz-55660929
+error,Mar 20 00:39:45.866,i-0c448689f9708b0d3,client-portal,at async l (/app/apps/client-portal/.next/server/chunks/[root-of-the-server]__07017a79._.js:1:13925)
+error,Mar 20 00:39:45.866,i-0c448689f9708b0d3,client-portal,at async rW.handleResponse (/app/node_modules/.pnpm/next@16.1.6_@playwright+test@1.58.2_babel-plugin-react-compiler@1.0.0_react-dom@19.2.4_react@19.2.4__react@19.2.4/node_modules/next/dist/compiled/next-server/app-route-turbo.runtime.prod.js:1:104149)
+error,Mar 20 00:39:45.866,i-0c448689f9708b0d3,client-portal,at async u (/app/apps/client-portal/.next/server/chunks/[root-of-the-server]__07017a79._.js:1:12884)
+error,Mar 20 00:39:45.866,i-0c448689f9708b0d3,client-portal,at async rW.handle (/app/node_modules/.pnpm/next@16.1.6_@playwright+test@1.58.2_babel-plugin-react-compiler@1.0.0_react-dom@19.2.4_react@19.2.4__react@19.2.4/node_modules/next/dist/compiled/next-server/app-route-turbo.runtime.prod.js:5:24949)
+error,Mar 20 00:39:45.866,i-0c448689f9708b0d3,client-portal,at async rW.do (/app/node_modules/.pnpm/next@16.1.6_@playwright+test@1.58.2_babel-plugin-react-compiler@1.0.0_react-dom@19.2.4_react@19.2.4__react@19.2.4/node_modules/next/dist/compiled/next-server/app-route-turbo.runtime.prod.js:5:20169)
+error,Mar 20 00:39:45.866,i-0c448689f9708b0d3,client-portal,at async ih (/app/apps/client-portal/.next/server/chunks/_8da058d9._.js:404:54027)
+error,Mar 20 00:39:45.866,i-0c448689f9708b0d3,client-portal,at async id (/app/apps/client-portal/.next/server/chunks/_8da058d9._.js:404:49777)
+error,Mar 20 00:39:45.866,i-0c448689f9708b0d3,client-portal,at async it (/app/apps/client-portal/.next/server/chunks/_8da058d9._.js:404:40213)
+error,Mar 20 00:39:45.866,i-0c448689f9708b0d3,client-portal,at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+error,Mar 20 00:39:45.866,i-0c448689f9708b0d3,client-portal,at Object.authorize (/app/apps/client-portal/.next/server/chunks/_8da058d9._.js:404:63344)
+error,Mar 20 00:39:45.866,i-0c448689f9708b0d3,client-portal,[31m[auth][error][0m CredentialsSignin: Invalid credentials. Read more at https://errors.authjs.dev#credentialssignin
+error,Mar 20 00:39:45.866,i-0c448689f9708b0d3,client-portal,}
+error,Mar 20 00:39:45.866,i-0c448689f9708b0d3,client-portal,timestamp: '2026-03-19T21:39:45.541357389Z'
+error,Mar 20 00:39:45.866,i-0c448689f9708b0d3,client-portal,"failureMessage: 'Invalid credentials',"
+error,Mar 20 00:39:45.866,i-0c448689f9708b0d3,client-portal,Error response from confirmOtp: {
+error,Mar 20 00:39:45.541,i-0dde1895daea1ff80,backoffice,"Error confirming OTP code for user '56***@gmail.com': [401 Unauthorized] during [POST] to [http://keycloak/realms/client-portal/2fa/verify-code] [KeycloakClient#confirmOtpCode(VerifyOtpCodeRequest,String)]: []"
+warn,Mar 20 00:39:44.665,i-0ad75d2039591ce63,processing,Error initiating sbp request for payment 293136429546450944
+error,Mar 20 00:39:44.664,i-0c448689f9708b0d3,partner-moneta-adapter,Error message: Error making init request
+warn,Mar 20 00:39:44.663,i-0c448689f9708b0d3,partner-moneta-adapter,Error making init request
+warn,Mar 20 00:39:44.663,i-0c448689f9708b0d3,partner-moneta-adapter,Proxy attempt 2 failed for secretKey: ech@zesta.kz-55660929
+warn,Mar 20 00:39:44.325,i-0c448689f9708b0d3,partner-moneta-adapter,Proxy attempt 1 failed for secretKey: ech@zesta.kz-55660929
+warn,Mar 20 00:39:42.275,i-0c448689f9708b0d3,partner-moneta-adapter,Proxy attempt 1 failed for secretKey: ech@zesta.kz-55660929
+warn,Mar 20 00:39:41.922,i-0c448689f9708b0d3,partner-moneta-adapter,Primary execution failed for secretKey: ech@zesta.kz-55660929
+warn,Mar 20 00:39:39.841,i-0c448689f9708b0d3,partner-moneta-adapter,Primary execution failed for secretKey: ech@zesta.kz-55660929
+error,Mar 20 00:39:35.161,i-0c448689f9708b0d3,partner-moneta-adapter,Error message: Error making init request
+warn,Mar 20 00:39:35.161,i-0c448689f9708b0d3,partner-moneta-adapter,Error making init request
+warn,Mar 20 00:39:35.161,i-0c448689f9708b0d3,partner-moneta-adapter,Proxy attempt 2 failed for secretKey: ech@zesta.kz-55660929
+warn,Mar 20 00:39:33.089,i-0ad75d2039591ce63,processing,Timeout on route 261504726101065728 → switching to next route
+warn,Mar 20 00:39:32.758,i-0c448689f9708b0d3,partner-moneta-adapter,Proxy attempt 1 failed for secretKey: ech@zesta.kz-55660929
+warn,Mar 20 00:39:31.850,i-0ad75d2039591ce63,processing,Error initiating sbp request for payment 293136180723560448
+warn,Mar 20 00:39:30.360,i-0c448689f9708b0d3,partner-moneta-adapter,Primary execution failed for secretKey: ech@zesta.kz-55660929
+warn,Mar 20 00:39:25.085,i-0ad75d2039591ce63,processing,Timeout on route 266583326772834304 → switching to next route
+warn,Mar 20 00:39:20.529,i-0ad75d2039591ce63,processing,Error initiating sbp request for payment 293136322918854656
+warn,Mar 20 00:39:20.529,i-0ad75d2039591ce63,processing,Error initiating sbp request for payment 293136337036881920
+error,Mar 20 00:39:20.527,i-0c448689f9708b0d3,partner-moneta-adapter,Error message: Error making init request
+error,Mar 20 00:39:20.527,i-0c448689f9708b0d3,partner-moneta-adapter,Error message: Error making init request
+warn,Mar 20 00:39:20.527,i-0c448689f9708b0d3,partner-moneta-adapter,Error making init request
+warn,Mar 20 00:39:20.527,i-0c448689f9708b0d3,partner-moneta-adapter,Error making init request
+warn,Mar 20 00:39:20.527,i-0c448689f9708b0d3,partner-moneta-adapter,Proxy attempt 2 failed for secretKey: Pay365_DonatePay-94598916_v2
+warn,Mar 20 00:39:20.527,i-0c448689f9708b0d3,partner-moneta-adapter,Proxy attempt 2 failed for secretKey: ech@zesta.kz-55660929
+warn,Mar 20 00:39:18.147,i-0c448689f9708b0d3,partner-moneta-adapter,Proxy attempt 1 failed for secretKey: Pay365_DonatePay-94598916_v2
+warn,Mar 20 00:39:18.146,i-0c448689f9708b0d3,partner-moneta-adapter,Proxy attempt 1 failed for secretKey: ech@zesta.kz-55660929
+warn,Mar 20 00:39:15.760,i-0c448689f9708b0d3,partner-moneta-adapter,Primary execution failed for secretKey: Pay365_DonatePay-94598916_v2
+warn,Mar 20 00:39:15.760,i-0c448689f9708b0d3,partner-moneta-adapter,Primary execution failed for secretKey: ech@zesta.kz-55660929
+warn,Mar 20 00:39:13.849,i-0ad75d2039591ce63,processing,Timeout on route 261504726101065728 → switching to next route
+warn,Mar 20 00:39:11.024,i-0ad75d2039591ce63,processing,Timeout on route 261504726101065728 → switching to next route
+warn,Mar 20 00:39:04.006,i-0ad75d2039591ce63,processing,Timeout on route 266583326772834304 → switching to next route
+warn,Mar 20 00:39:01.555,i-0ad75d2039591ce63,processing,Error initiating sbp request for payment 293136243474542592
+error,Mar 20 00:39:01.554,i-0c448689f9708b0d3,partner-moneta-adapter,Error message: Error making init request
+warn,Mar 20 00:39:01.554,i-0c448689f9708b0d3,partner-moneta-adapter,Error making init request
+warn,Mar 20 00:39:01.553,i-0c448689f9708b0d3,partner-moneta-adapter,Proxy attempt 2 failed for secretKey: ech@zesta.kz-87330702
+warn,Mar 20 00:39:01.552,i-0ad75d2039591ce63,processing,Error initiating sbp request for payment 293136255583498240
+error,Mar 20 00:39:01.550,i-0c448689f9708b0d3,partner-moneta-adapter,Error message: Error making init request
+warn,Mar 20 00:39:01.550,i-0c448689f9708b0d3,partner-moneta-adapter,Error making init request
+warn,Mar 20 00:39:01.550,i-0c448689f9708b0d3,partner-moneta-adapter,Proxy attempt 2 failed for secretKey: ech@zesta.kz-87330702
+warn,Mar 20 00:39:01.454,i-0ad75d2039591ce63,processing,Timeout on route 261504726101065728 → switching to next route
+warn,Mar 20 00:38:59.745,i-0ad75d2039591ce63,processing,Error initiating sbp request for payment 293136201510531072
+error,Mar 20 00:38:59.744,i-0c448689f9708b0d3,partner-moneta-adapter,Error message: Error making init request
+warn,Mar 20 00:38:59.744,i-0c448689f9708b0d3,partner-moneta-adapter,Error making init request
+warn,Mar 20 00:38:59.744,i-0c448689f9708b0d3,partner-moneta-adapter,Proxy attempt 2 failed for secretKey: ech@zesta.kz-87330702
+warn,Mar 20 00:38:59.159,i-0c448689f9708b0d3,partner-moneta-adapter,Proxy attempt 1 failed for secretKey: ech@zesta.kz-87330702
+warn,Mar 20 00:38:59.159,i-0c448689f9708b0d3,partner-moneta-adapter,Proxy attempt 1 failed for secretKey: ech@zesta.kz-87330702
+warn,Mar 20 00:38:57.350,i-0c448689f9708b0d3,partner-moneta-adapter,Proxy attempt 1 failed for secretKey: ech@zesta.kz-87330702
+warn,Mar 20 00:38:56.781,i-0c448689f9708b0d3,partner-moneta-adapter,Primary execution failed for secretKey: ech@zesta.kz-87330702
+warn,Mar 20 00:38:56.781,i-0c448689f9708b0d3,partner-moneta-adapter,Primary execution failed for secretKey: ech@zesta.kz-87330702
+warn,Mar 20 00:38:54.965,i-0c448689f9708b0d3,partner-moneta-adapter,Primary execution failed for secretKey: ech@zesta.kz-87330702
+warn,Mar 20 00:38:54.847,i-0ad75d2039591ce63,processing,Error initiating sbp request for payment 293136131356602368
+error,Mar 20 00:38:54.846,i-0c448689f9708b0d3,partner-moneta-adapter,Error message: Error making init request
+warn,Mar 20 00:38:54.846,i-0c448689f9708b0d3,partner-moneta-adapter,Error making init request
+warn,Mar 20 00:38:54.845,i-0c448689f9708b0d3,partner-moneta-adapter,Proxy attempt 2 failed for secretKey: ech@zesta.kz-87330702
+warn,Mar 20 00:38:52.465,i-0c448689f9708b0d3,partner-moneta-adapter,Proxy attempt 1 failed for secretKey: ech@zesta.kz-87330702
+warn,Mar 20 00:38:51.600,i-0ad75d2039591ce63,processing,Timeout on route 266583326772834304 → switching to next route
+warn,Mar 20 00:38:50.070,i-0c448689f9708b0d3,partner-moneta-adapter,Primary execution failed for secretKey: ech@zesta.kz-87330702
+warn,Mar 20 00:38:48.721,i-0ad75d2039591ce63,processing,Timeout on route 266583326772834304 → switching to next route
+warn,Mar 20 00:38:39.784,i-0ad75d2039591ce63,processing,Timeout on route 261504726101065728 → switching to next route
+warn,Mar 20 00:38:38.707,i-0ad75d2039591ce63,processing,Timeout on route 266583326772834304 → switching to next route
+warn,Mar 20 00:38:38.216,i-0c448689f9708b0d3,partner-moneta-adapter,Error in initiateDisbursementRequest
+warn,Mar 20 00:38:38.216,i-0c448689f9708b0d3,partner-moneta-adapter,Error in PAM result: I/O error: Remote host terminated the handshake
+warn,Mar 20 00:38:38.216,i-0c448689f9708b0d3,partner-moneta-adapter,Error in PAM init request
+warn,Mar 20 00:38:38.216,i-0c448689f9708b0d3,partner-moneta-adapter,Proxy attempt 2 failed for secretKey: finance@carusell.world-35573457
+warn,Mar 20 00:38:35.837,i-0c448689f9708b0d3,partner-moneta-adapter,Proxy attempt 1 failed for secretKey: finance@carusell.world-35573457
+warn,Mar 20 00:38:33.751,i-0ad75d2039591ce63,processing,Timeout on route 266583326772834304 → switching to next route
+warn,Mar 20 00:38:33.452,i-0c448689f9708b0d3,partner-moneta-adapter,Primary execution failed for secretKey: finance@carusell.world-35573457
+error,Mar 20 00:38:26.446,i-0c448689f9708b0d3,partner-moneta-adapter,"[401 Unauthorized] during [POST] to [http://processing:8080/api/v1/payments/partner-payment-callback?paymentId=293136109051293696&status=CAPTURED&partnerReferencePaymentId=1420219528] [ProcessingClient#callbackOnPaymentRequestFromPartner(String,String,long,PaymentStatusEnum,String,String)]: []"
+warn,Mar 20 00:38:21.996,i-0ad75d2039591ce63,processing,Timeout on route 266583326772834304 → switching to next route
+ok,Mar 20 00:38:21.000,i-01b03fef7f19e5a5d,nginx-xfer,"172.16.131.250 - support@xfer.world [19/Mar/2026:21:38:21 +0000] ""POST /client-tbank-xfer-adapter/api/v1/pull/1 HTTP/1.1"" 200 157 ""-"" ""XferRatesClient"""
+ok,Mar 20 00:38:21.000,i-084ff19e8fa1080ca,nginx-xfer,"172.16.133.250 - support@xfer.world [19/Mar/2026:21:38:21 +0000] ""POST /client-tbank-xfer-adapter/api/v1/pull/1 HTTP/1.1"" 200 157 ""-"" ""XferRatesClient"""
+error,Mar 20 00:38:19.673,i-0c448689f9708b0d3,partner-moneta-adapter,Error message: Error making init request
+warn,Mar 20 00:38:19.673,i-0c448689f9708b0d3,partner-moneta-adapter,Error making init request
+warn,Mar 20 00:38:19.673,i-0c448689f9708b0d3,partner-moneta-adapter,Proxy attempt 2 failed for secretKey: ech@zesta.kz-87330702
+error,Mar 20 00:38:18.674,i-0c448689f9708b0d3,partner-moneta-adapter,Error message: Error making init request
+warn,Mar 20 00:38:18.674,i-0c448689f9708b0d3,partner-moneta-adapter,Error making init request
+warn,Mar 20 00:38:18.674,i-0c448689f9708b0d3,partner-moneta-adapter,Proxy attempt 2 failed for secretKey: MLBB_ech@zesta.kz-61063963
+warn,Mar 20 00:38:17.289,i-0c448689f9708b0d3,partner-moneta-adapter,Proxy attempt 1 failed for secretKey: ech@zesta.kz-87330702
+warn,Mar 20 00:38:16.290,i-0c448689f9708b0d3,partner-moneta-adapter,Proxy attempt 1 failed for secretKey: MLBB_ech@zesta.kz-61063963
+warn,Mar 20 00:38:14.901,i-0c448689f9708b0d3,partner-moneta-adapter,Primary execution failed for secretKey: ech@zesta.kz-87330702
+warn,Mar 20 00:38:13.886,i-0c448689f9708b0d3,partner-moneta-adapter,Primary execution failed for secretKey: MLBB_ech@zesta.kz-61063963
+warn,Mar 20 00:38:09.770,i-0ad75d2039591ce63,processing,Timeout on route 261504726101065728 → switching to next route
+warn,Mar 20 00:38:06.334,i-0ad75d2039591ce63,processing,Timeout on route 266583326772834304 → switching to next route
+error,Mar 20 00:37:51.565,i-0c448689f9708b0d3,partner-moneta-adapter,Error message: Error making init request
+warn,Mar 20 00:37:51.565,i-0c448689f9708b0d3,partner-moneta-adapter,Error making init request
+error,Mar 20 00:37:51.565,i-0c448689f9708b0d3,partner-moneta-adapter,Error message: Error making init request
+warn,Mar 20 00:37:51.565,i-0c448689f9708b0d3,partner-moneta-adapter,Proxy attempt 2 failed for secretKey: ech@zesta.kz-55660929
+warn,Mar 20 00:37:51.564,i-0c448689f9708b0d3,partner-moneta-adapter,Error making init request
+warn,Mar 20 00:37:51.564,i-0c448689f9708b0d3,partner-moneta-adapter,Proxy attempt 2 failed for secretKey: ech@zesta.kz-87330702
+warn,Mar 20 00:37:49.183,i-0c448689f9708b0d3,partner-moneta-adapter,Proxy attempt 1 failed for secretKey: ech@zesta.kz-87330702
+warn,Mar 20 00:37:49.182,i-0c448689f9708b0d3,partner-moneta-adapter,Proxy attempt 1 failed for secretKey: ech@zesta.kz-55660929
+warn,Mar 20 00:37:47.231,i-0ad75d2039591ce63,processing,Error initiating sbp request for payment 293135842603937792
+error,Mar 20 00:37:47.229,i-0c448689f9708b0d3,partner-moneta-adapter,Error message: Error making init request
+warn,Mar 20 00:37:47.229,i-0c448689f9708b0d3,partner-moneta-adapter,Error making init request
+warn,Mar 20 00:37:47.229,i-0c448689f9708b0d3,partner-moneta-adapter,Proxy attempt 2 failed for secretKey: ech@zesta.kz-87330702
+warn,Mar 20 00:37:46.798,i-0c448689f9708b0d3,partner-moneta-adapter,Primary execution failed for secretKey: ech@zesta.kz-87330702
+warn,Mar 20 00:37:46.791,i-0c448689f9708b0d3,partner-moneta-adapter,Primary execution failed for secretKey: ech@zesta.kz-55660929
+warn,Mar 20 00:37:45.897,i-0ad75d2039591ce63,processing,Error initiating sbp request for payment 293135944089317376
+error,Mar 20 00:37:45.896,i-0c448689f9708b0d3,partner-moneta-adapter,Error message: Error making init request
+warn,Mar 20 00:37:45.895,i-0c448689f9708b0d3,partner-moneta-adapter,Error making init request
+warn,Mar 20 00:37:45.895,i-0c448689f9708b0d3,partner-moneta-adapter,Proxy attempt 2 failed for secretKey: BuffBuff_ech@zesta.kz-65570716
+warn,Mar 20 00:37:44.840,i-0c448689f9708b0d3,partner-moneta-adapter,Proxy attempt 1 failed for secretKey: ech@zesta.kz-87330702
+warn,Mar 20 00:37:43.497,i-0c448689f9708b0d3,partner-moneta-adapter,Proxy attempt 1 failed for secretKey: BuffBuff_ech@zesta.kz-65570716
+warn,Mar 20 00:37:42.455,i-0c448689f9708b0d3,partner-moneta-adapter,Primary execution failed for secretKey: ech@zesta.kz-87330702
+warn,Mar 20 00:37:41.101,i-0c448689f9708b0d3,partner-moneta-adapter,Primary execution failed for secretKey: BuffBuff_ech@zesta.kz-65570716
+warn,Mar 20 00:37:39.075,i-0ad75d2039591ce63,processing,Error initiating sbp request for payment 293135762387873792
+error,Mar 20 00:37:39.074,i-0c448689f9708b0d3,partner-moneta-adapter,Error message: Error making init request
+warn,Mar 20 00:37:39.073,i-0c448689f9708b0d3,partner-moneta-adapter,Error making init request
+warn,Mar 20 00:37:39.073,i-0c448689f9708b0d3,partner-moneta-adapter,Proxy attempt 2 failed for secretKey: ech@zesta.kz-87330702
+warn,Mar 20 00:37:37.347,i-0ad75d2039591ce63,processing,Timeout on route 279281291706740736 → switching to next route
+warn,Mar 20 00:37:36.905,i-0ad75d2039591ce63,processing,Timeout on route 261504726101065728 → switching to next route
+warn,Mar 20 00:37:36.661,i-0c448689f9708b0d3,partner-moneta-adapter,Proxy attempt 1 failed for secretKey: ech@zesta.kz-87330702
+warn,Mar 20 00:37:34.264,i-0c448689f9708b0d3,partner-moneta-adapter,Primary execution failed for secretKey: ech@zesta.kz-87330702
+warn,Mar 20 00:37:33.050,i-0ad75d2039591ce63,processing,Timeout on route 280034770653974528 → switching to next route
+warn,Mar 20 00:37:32.592,i-0ad75d2039591ce63,processing,Timeout on route 266583326772834304 → switching to next route
+warn,Mar 20 00:37:30.319,i-0ad75d2039591ce63,processing,Error initiating sbp request for payment 293135670918492160
+warn,Mar 20 00:37:29.785,i-0ad75d2039591ce63,processing,Error initiating sbp request for payment 293135858559070208
+error,Mar 20 00:37:29.783,i-0c448689f9708b0d3,partner-moneta-adapter,Error message: Error making init request
+warn,Mar 20 00:37:29.783,i-0c448689f9708b0d3,partner-moneta-adapter,Error making init request
+warn,Mar 20 00:37:29.783,i-0c448689f9708b0d3,partner-moneta-adapter,Proxy attempt 2 failed for secretKey: ech@zesta.kz-55660929
+warn,Mar 20 00:37:29.778,i-0ad75d2039591ce63,processing,Error initiating sbp request for payment 293135897079558144
+error,Mar 20 00:37:29.777,i-0c448689f9708b0d3,partner-moneta-adapter,Error message: Error making init request
+warn,Mar 20 00:37:29.776,i-0c448689f9708b0d3,partner-moneta-adapter,Error making init request
+warn,Mar 20 00:37:29.776,i-0c448689f9708b0d3,partner-moneta-adapter,Proxy attempt 2 failed for secretKey: Pay365_DonatePay-94598916_v2
+warn,Mar 20 00:37:27.391,i-0c448689f9708b0d3,partner-moneta-adapter,Proxy attempt 1 failed for secretKey: ech@zesta.kz-55660929
+warn,Mar 20 00:37:27.391,i-0c448689f9708b0d3,partner-moneta-adapter,Proxy attempt 1 failed for secretKey: Pay365_DonatePay-94598916_v2
+warn,Mar 20 00:37:26.623,i-0ad75d2039591ce63,processing,Error initiating sbp request for payment 293135788472250368
+error,Mar 20 00:37:26.622,i-0c448689f9708b0d3,partner-moneta-adapter,Error message: Error making init request
+warn,Mar 20 00:37:26.621,i-0c448689f9708b0d3,partner-moneta-adapter,Error making init request
+warn,Mar 20 00:37:26.621,i-0c448689f9708b0d3,partner-moneta-adapter,Proxy attempt 2 failed for secretKey: ech@zesta.kz-55660929
+warn,Mar 20 00:37:25.001,i-0c448689f9708b0d3,partner-moneta-adapter,Primary execution failed for secretKey: Pay365_DonatePay-94598916_v2
+warn,Mar 20 00:37:25.001,i-0c448689f9708b0d3,partner-moneta-adapter,Primary execution failed for secretKey: ech@zesta.kz-55660929
+warn,Mar 20 00:37:24.226,i-0c448689f9708b0d3,partner-moneta-adapter,Proxy attempt 1 failed for secretKey: ech@zesta.kz-55660929
+warn,Mar 20 00:37:21.820,i-0c448689f9708b0d3,partner-moneta-adapter,Primary execution failed for secretKey: ech@zesta.kz-55660929
+warn,Mar 20 00:37:20.559,i-0ad75d2039591ce63,processing,Error initiating sbp request for payment 293135737092026368
+error,Mar 20 00:37:20.558,i-0c448689f9708b0d3,partner-moneta-adapter,Error message: Error making init request
+warn,Mar 20 00:37:20.558,i-0c448689f9708b0d3,partner-moneta-adapter,Error making init request
+warn,Mar 20 00:37:20.558,i-0c448689f9708b0d3,partner-moneta-adapter,Proxy attempt 2 failed for secretKey: ech@zesta.kz-87330702
+warn,Mar 20 00:37:18.152,i-0c448689f9708b0d3,partner-moneta-adapter,Proxy attempt 1 failed for secretKey: ech@zesta.kz-87330702
+warn,Mar 20 00:37:16.941,i-0ad75d2039591ce63,processing,Timeout on route 261504726101065728 → switching to next route
+warn,Mar 20 00:37:16.833,i-0ad75d2039591ce63,processing,Error initiating sbp request for payment 293135720188981248
+error,Mar 20 00:37:16.832,i-0c448689f9708b0d3,partner-moneta-adapter,Error message: Error making init request
+warn,Mar 20 00:37:16.832,i-0c448689f9708b0d3,partner-moneta-adapter,Error making init request
+warn,Mar 20 00:37:16.832,i-0c448689f9708b0d3,partner-moneta-adapter,Proxy attempt 2 failed for secretKey: ech@zesta.kz-87330702
+warn,Mar 20 00:37:15.764,i-0c448689f9708b0d3,partner-moneta-adapter,Primary execution failed for secretKey: ech@zesta.kz-87330702
+warn,Mar 20 00:37:14.427,i-0c448689f9708b0d3,partner-moneta-adapter,Proxy attempt 1 failed for secretKey: ech@zesta.kz-87330702
+warn,Mar 20 00:37:13.145,i-0ad75d2039591ce63,processing,Timeout on route 266583326772834304 → switching to next route
+warn,Mar 20 00:37:13.066,i-0ad75d2039591ce63,processing,Error initiating sbp request for payment 293135828733374464
+error,Mar 20 00:37:13.065,i-0c448689f9708b0d3,partner-moneta-adapter,Error message: Error making init request
+warn,Mar 20 00:37:13.065,i-0c448689f9708b0d3,partner-moneta-adapter,Error making init request
+warn,Mar 20 00:37:13.065,i-0c448689f9708b0d3,partner-moneta-adapter,Proxy attempt 2 failed for secretKey: Pay365_DonatePay-94598916_v2
+warn,Mar 20 00:37:13.063,i-0ad75d2039591ce63,processing,Error initiating sbp request for payment 293135808168701952
+error,Mar 20 00:37:13.062,i-0c448689f9708b0d3,partner-moneta-adapter,Error message: Error making init request
+warn,Mar 20 00:37:13.061,i-0c448689f9708b0d3,partner-moneta-adapter,Error making init request
+warn,Mar 20 00:37:13.061,i-0c448689f9708b0d3,partner-moneta-adapter,Proxy attempt 2 failed for secretKey: ech@zesta.kz-87330702
+warn,Mar 20 00:37:12.032,i-0c448689f9708b0d3,partner-moneta-adapter,Primary execution failed for secretKey: ech@zesta.kz-87330702
+warn,Mar 20 00:37:10.672,i-0c448689f9708b0d3,partner-moneta-adapter,Proxy attempt 1 failed for secretKey: Pay365_DonatePay-94598916_v2
+warn,Mar 20 00:37:10.670,i-0c448689f9708b0d3,partner-moneta-adapter,Proxy attempt 1 failed for secretKey: ech@zesta.kz-87330702
+warn,Mar 20 00:37:09.455,i-0ad75d2039591ce63,processing,Error initiating sbp request for payment 293135670188683264
+error,Mar 20 00:37:09.454,i-0c448689f9708b0d3,partner-moneta-adapter,Error message: Error making init request
+warn,Mar 20 00:37:09.454,i-0c448689f9708b0d3,partner-moneta-adapter,Error making init request
+warn,Mar 20 00:37:09.453,i-0c448689f9708b0d3,partner-moneta-adapter,Proxy attempt 2 failed for secretKey: MLBB_ech@zesta.kz-61063963
+warn,Mar 20 00:37:08.281,i-0c448689f9708b0d3,partner-moneta-adapter,Primary execution failed for secretKey: Pay365_DonatePay-94598916_v2
+warn,Mar 20 00:37:08.281,i-0c448689f9708b0d3,partner-moneta-adapter,Primary execution failed for secretKey: ech@zesta.kz-87330702
+warn,Mar 20 00:37:07.068,i-0c448689f9708b0d3,partner-moneta-adapter,Proxy attempt 1 failed for secretKey: MLBB_ech@zesta.kz-61063963
+warn,Mar 20 00:37:04.930,i-0ad75d2039591ce63,processing,Timeout on route 266583326772834304 → switching to next route
+warn,Mar 20 00:37:04.676,i-0c448689f9708b0d3,partner-moneta-adapter,Primary execution failed for secretKey: MLBB_ech@zesta.kz-61063963
+warn,Mar 20 00:37:01.080,i-0ad75d2039591ce63,processing,Error initiating sbp request for payment 293135654153859072
+error,Mar 20 00:37:01.079,i-0c448689f9708b0d3,partner-moneta-adapter,Error message: Error making init request
+warn,Mar 20 00:37:01.078,i-0c448689f9708b0d3,partner-moneta-adapter,Error making init request
+warn,Mar 20 00:37:01.078,i-0c448689f9708b0d3,partner-moneta-adapter,Proxy attempt 2 failed for secretKey: ech@zesta.kz-87330702
+warn,Mar 20 00:37:00.227,i-0ad75d2039591ce63,processing,Timeout on route 261504726101065728 → switching to next route
+warn,Mar 20 00:36:58.683,i-0c448689f9708b0d3,partner-moneta-adapter,Proxy attempt 1 failed for secretKey: ech@zesta.kz-87330702
+warn,Mar 20 00:36:56.296,i-0c448689f9708b0d3,partner-moneta-adapter,Primary execution failed for secretKey: ech@zesta.kz-87330702
+warn,Mar 20 00:36:54.015,i-0ad75d2039591ce63,processing,Timeout on route 266583326772834304 → switching to next route
+warn,Mar 20 00:36:48.480,i-0ad75d2039591ce63,processing,Error initiating sbp request for payment 293135601355960320
+error,Mar 20 00:36:48.479,i-0c448689f9708b0d3,partner-moneta-adapter,Error message: Error making init request
+warn,Mar 20 00:36:48.478,i-0c448689f9708b0d3,partner-moneta-adapter,Error making init request
+warn,Mar 20 00:36:48.478,i-0c448689f9708b0d3,partner-moneta-adapter,Proxy attempt 2 failed for secretKey: ech@zesta.kz-87330702
+warn,Mar 20 00:36:47.969,i-0ad75d2039591ce63,processing,Timeout on route 266583326772834304 → switching to next route
+warn,Mar 20 00:36:46.698,i-0ad75d2039591ce63,processing,Error initiating sbp request for payment 293135687024619520
+error,Mar 20 00:36:46.697,i-0c448689f9708b0d3,partner-moneta-adapter,Error message: Error making init request
+warn,Mar 20 00:36:46.696,i-0c448689f9708b0d3,partner-moneta-adapter,Error making init request
+warn,Mar 20 00:36:46.696,i-0c448689f9708b0d3,partner-moneta-adapter,Proxy attempt 2 failed for secretKey: ech@zesta.kz-55660929
+warn,Mar 20 00:36:46.684,i-0ad75d2039591ce63,processing,Error initiating sbp request for payment 293135677751013376
+error,Mar 20 00:36:46.683,i-0c448689f9708b0d3,partner-moneta-adapter,Error message: Error making init request
+warn,Mar 20 00:36:46.683,i-0c448689f9708b0d3,partner-moneta-adapter,Error making init request
+warn,Mar 20 00:36:46.683,i-0c448689f9708b0d3,partner-moneta-adapter,Proxy attempt 2 failed for secretKey: MLBB_ech@zesta.kz-61063963
+warn,Mar 20 00:36:46.096,i-0c448689f9708b0d3,partner-moneta-adapter,Proxy attempt 1 failed for secretKey: ech@zesta.kz-87330702
+warn,Mar 20 00:36:44.304,i-0c448689f9708b0d3,partner-moneta-adapter,Proxy attempt 1 failed for secretKey: MLBB_ech@zesta.kz-61063963
+warn,Mar 20 00:36:44.298,i-0c448689f9708b0d3,partner-moneta-adapter,Proxy attempt 1 failed for secretKey: ech@zesta.kz-55660929
+warn,Mar 20 00:36:43.959,i-0ad75d2039591ce63,processing,Timeout on route 266583326772834304 → switching to next route
+warn,Mar 20 00:36:43.705,i-0c448689f9708b0d3,partner-moneta-adapter,Primary execution failed for secretKey: ech@zesta.kz-87330702
+warn,Mar 20 00:36:42.395,i-0ad75d2039591ce63,processing,Error initiating sbp request for payment 293135575682625536
+error,Mar 20 00:36:42.394,i-0c448689f9708b0d3,partner-moneta-adapter,Error message: Error making init request
+warn,Mar 20 00:36:42.394,i-0c448689f9708b0d3,partner-moneta-adapter,Error making init request
+warn,Mar 20 00:36:42.393,i-0c448689f9708b0d3,partner-moneta-adapter,Proxy attempt 2 failed for secretKey: ech@zesta.kz-55660929
+warn,Mar 20 00:36:41.901,i-0c448689f9708b0d3,partner-moneta-adapter,Primary execution failed for secretKey: MLBB_ech@zesta.kz-61063963
+warn,Mar 20 00:36:41.901,i-0c448689f9708b0d3,partner-moneta-adapter,Primary execution failed for secretKey: ech@zesta.kz-55660929
+warn,Mar 20 00:36:39.971,i-0c448689f9708b0d3,partner-moneta-adapter,Proxy attempt 1 failed for secretKey: ech@zesta.kz-55660929
+warn,Mar 20 00:36:37.582,i-0c448689f9708b0d3,partner-moneta-adapter,Primary execution failed for secretKey: ech@zesta.kz-55660929
+warn,Mar 20 00:36:36.044,i-0ad75d2039591ce63,processing,Timeout on route 261504726101065728 → switching to next route
+error,Mar 20 00:36:36.028,i-0c448689f9708b0d3,partner-moneta-adapter,Error message: Error making init request
+warn,Mar 20 00:36:36.028,i-0c448689f9708b0d3,partner-moneta-adapter,Error making init request
+warn,Mar 20 00:36:36.028,i-0c448689f9708b0d3,partner-moneta-adapter,Proxy attempt 2 failed for secretKey: ech@zesta.kz-55660929
+warn,Mar 20 00:36:34.363,i-0c448689f9708b0d3,partner-moneta-adapter,Error in initiateDisbursementRequest
+warn,Mar 20 00:36:34.363,i-0c448689f9708b0d3,partner-moneta-adapter,Error in PAM result: I/O error: Remote host terminated the handshake
+warn,Mar 20 00:36:34.363,i-0c448689f9708b0d3,partner-moneta-adapter,Error in PAM init request
+warn,Mar 20 00:36:34.363,i-0c448689f9708b0d3,partner-moneta-adapter,Proxy attempt 2 failed for secretKey: finance@carusell.world-35573457
+warn,Mar 20 00:36:33.838,i-0ad75d2039591ce63,processing,Timeout on route 280034770653974528 → switching to next route
+warn,Mar 20 00:36:33.647,i-0c448689f9708b0d3,partner-moneta-adapter,Proxy attempt 1 failed for secretKey: ech@zesta.kz-55660929
+warn,Mar 20 00:36:32.198,i-0ad75d2039591ce63,processing,Timeout on route 261504726101065728 → switching to next route
+warn,Mar 20 00:36:32.074,i-0ad75d2039591ce63,processing,Timeout on route 280034770653974528 → switching to next route
+warn,Mar 20 00:36:31.972,i-0c448689f9708b0d3,partner-moneta-adapter,Proxy attempt 1 failed for secretKey: finance@carusell.world-35573457
+warn,Mar 20 00:36:31.251,i-0c448689f9708b0d3,partner-moneta-adapter,Primary execution failed for secretKey: ech@zesta.kz-55660929
+warn,Mar 20 00:36:29.560,i-0c448689f9708b0d3,partner-moneta-adapter,Primary execution failed for secretKey: finance@carusell.world-35573457
+error,Mar 20 00:36:28.280,i-0c448689f9708b0d3,partner-plat-konstruktor-adapter,"[401 Unauthorized] during [POST] to [http://processing:8080/api/v1/payments/partner-payment-callback?paymentId=293135575682625536&partnerReferencePaymentId=3917436843&status=CAPTURED] [ProcessingClient#callbackOnPaymentRequestFromPartner(String,String,long,String,PaymentStatusEnum)]: [Jwt is expired]"
+warn,Mar 20 00:36:28.207,i-0ad75d2039591ce63,processing,Timeout on route 266583326772834304 → switching to next route
+ok,Mar 20 00:36:21.000,i-084ff19e8fa1080ca,nginx-xfer,"172.16.133.250 - support@xfer.world [19/Mar/2026:21:36:21 +0000] ""POST /client-tbank-xfer-adapter/api/v1/pull/1 HTTP/1.1"" 200 157 ""-"" ""XferRatesClient"""
+ok,Mar 20 00:36:21.000,i-01b03fef7f19e5a5d,nginx-xfer,"172.16.131.250 - support@xfer.world [19/Mar/2026:21:36:21 +0000] ""POST /client-tbank-xfer-adapter/api/v1/pull/1 HTTP/1.1"" 200 157 ""-"" ""XferRatesClient"""
+warn,Mar 20 00:36:15.627,i-0ad75d2039591ce63,processing,Timeout on route 266583326772834304 → switching to next route
+warn,Mar 20 00:36:14.858,i-0ad75d2039591ce63,processing,Error initiating sbp request for payment 293135354466643968
+warn,Mar 20 00:36:13.847,i-0ad75d2039591ce63,processing,Error initiating sbp request for payment 293135350217814016
+warn,Mar 20 00:36:09.658,i-0ad75d2039591ce63,processing,Timeout on route 266583326772834304 → switching to next route
+warn,Mar 20 00:36:09.520,i-0ad75d2039591ce63,processing,Timeout on route 261504726101065728 → switching to next route
+warn,Mar 20 00:36:05.999,i-0ad75d2039591ce63,processing,Error initiating sbp request for payment 293135407277125632
+error,Mar 20 00:36:05.998,i-0c448689f9708b0d3,partner-moneta-adapter,Error message: Error making init request
+warn,Mar 20 00:36:05.998,i-0c448689f9708b0d3,partner-moneta-adapter,Error making init request
+warn,Mar 20 00:36:05.997,i-0c448689f9708b0d3,partner-moneta-adapter,Proxy attempt 2 failed for secretKey: ech@zesta.kz-87330702
+warn,Mar 20 00:36:03.611,i-0c448689f9708b0d3,partner-moneta-adapter,Proxy attempt 1 failed for secretKey: ech@zesta.kz-87330702
+warn,Mar 20 00:36:01.216,i-0c448689f9708b0d3,partner-moneta-adapter,Primary execution failed for secretKey: ech@zesta.kz-87330702
+error,Mar 20 00:35:52.205,i-0c448689f9708b0d3,partner-moneta-adapter,Error message: Error making init request
+warn,Mar 20 00:35:52.205,i-0c448689f9708b0d3,partner-moneta-adapter,Error making init request
+warn,Mar 20 00:35:52.205,i-0c448689f9708b0d3,partner-moneta-adapter,Proxy attempt 2 failed for secretKey: ech@zesta.kz-87330702
+warn,Mar 20 00:35:49.817,i-0c448689f9708b0d3,partner-moneta-adapter,Proxy attempt 1 failed for secretKey: ech@zesta.kz-87330702
+warn,Mar 20 00:35:49.030,i-0ad75d2039591ce63,processing,Error initiating sbp request for payment 293135357851447296
+error,Mar 20 00:35:49.029,i-0c448689f9708b0d3,partner-moneta-adapter,Error message: Error making init request
+warn,Mar 20 00:35:49.028,i-0c448689f9708b0d3,partner-moneta-adapter,Error making init request
+warn,Mar 20 00:35:49.028,i-0c448689f9708b0d3,partner-moneta-adapter,Proxy attempt 2 failed for secretKey: ech@zesta.kz-55660929

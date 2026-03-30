@@ -1,0 +1,440 @@
+# Payment Provider configurations
+# Конфигурация партнерских адаптеров для мониторинга
+#
+# Данные получены из Datadog endpoints export (2026-03-22)
+#
+# ПРИОРИТЕТЫ:
+#   - critical: основные провайдеры с высоким трафиком (проверка 5 мин)
+#   - normal: стандартные провайдеры (проверка 15 мин)
+#   - low: редкий трафик (проверка 30 мин)
+#
+# Файл: dd_alerting/rules_config/providers.yaml
+
+providers:
+  # ============================================================
+  # CRITICAL: Основные провайдеры с высоким трафиком
+  # ============================================================
+  
+  - service_name: partner-moneta-adapter
+    name: "Moneta"
+    priority: critical
+    enabled: true
+    alerts:
+      - type: no_traffic
+        enabled: true
+        timeframe: 5m
+        notify:
+          - telegram
+        severity: critical
+      - type: traffic_change
+        enabled: true
+        change_percent: 30
+        direction: both
+        compare_window: 1h
+        severity: warning
+    tags:
+      - critical
+      - sbp
+      - deposit
+      - withdrawal
+    metadata:
+      # Key endpoints from CSV
+      endpoints:
+        - path: /api/v1/partner/payment/sbp
+          method: POST
+          p95_baseline: 0.468
+          description: "SBP платежи"
+        - path: /api/v1/partner/webhook/deposit/success
+          method: POST
+          p95_baseline: 0.057
+          description: "Webhook успешного депозита"
+        - path: /api/v1/partner/disbursement/sbp/pam
+          method: POST
+          p95_baseline: 13.296
+          description: "SBP выплаты PAM (slow!)"
+        - path: /api/v1/partner/webhook/withdrawal/success
+          method: POST
+          p95_baseline: 0.047
+          description: "Webhook успешной выплаты"
+        - path: /api/v1/partner/refund
+          method: POST
+          p95_baseline: 1.444
+          description: "Возвраты"
+      request_volume: high  # ~1375 payment req/period
+
+  - service_name: partner-sber-adapter
+    name: "Sberbank"
+    priority: critical
+    enabled: true
+    alerts:
+      - type: no_traffic
+        enabled: true
+        timeframe: 5m
+        notify:
+          - telegram
+        severity: critical
+      - type: traffic_change
+        enabled: true
+        change_percent: 30
+        direction: both
+        compare_window: 1h
+        severity: warning
+    tags:
+      - critical
+      - sbp
+      - bank
+    metadata:
+      endpoints:
+        - path: /api/v1/partner/webhook
+          method: POST
+          p95_baseline: 0.153
+          description: "Webhook уведомления"
+        - path: /api/v1/partner/sbp
+          method: POST
+          p95_baseline: 0.313
+          description: "SBP платежи"
+        - path: /api/v1/partner/cancel
+          method: POST
+          p95_baseline: 0.268
+          description: "Отмена платежа"
+      request_volume: high  # ~487 webhook req/period
+
+  - service_name: partner-plat-konstruktor-adapter
+    name: "ПлатКонструктор"
+    priority: critical
+    enabled: true
+    alerts:
+      - type: no_traffic
+        enabled: true
+        timeframe: 10m  # Меньше трафика, чуть больше окно
+        notify:
+          - telegram
+        severity: critical
+      - type: traffic_change
+        enabled: true
+        change_percent: 40
+        direction: both
+        compare_window: 1h
+        severity: warning
+    tags:
+      - critical
+      - sbp
+      - constructor
+    metadata:
+      endpoints:
+        - path: /api/v1/partner/sbp
+          method: POST
+          p95_baseline: 0.623
+          description: "SBP платежи"
+        - path: /api/v1/partner/webhook
+          method: POST
+          p95_baseline: 0.093
+          description: "Webhook уведомления"
+      request_volume: low  # ~1 req observed
+
+  # ============================================================
+  # NORMAL: Стандартные провайдеры
+  # ============================================================
+
+  - service_name: partner-uzum-adapter
+    name: "Uzum"
+    priority: normal
+    enabled: true
+    alerts:
+      - type: no_traffic
+        enabled: true
+        timeframe: 15m
+        notify:
+          - telegram
+        severity: warning
+      - type: traffic_change
+        enabled: true
+        change_percent: 50
+        direction: both
+        compare_window: 2h
+        severity: warning
+    tags:
+      - uzbekistan
+      - payment
+    metadata:
+      endpoints:
+        - path: /api/v1/partner/webhook
+          method: POST
+          p95_baseline: 0.423
+        - path: /api/v1/partner/payment/state
+          method: POST
+          p95_baseline: 0.128
+        - path: /api/v1/partner/payment
+          method: POST
+          p95_baseline: 1.522
+      request_volume: low
+
+  - service_name: partner-uzum-bank-adapter
+    name: "Uzum Bank"
+    priority: normal
+    enabled: true
+    alerts:
+      - type: no_traffic
+        enabled: true
+        timeframe: 30m  # Редкий трафик
+        notify:
+          - telegram
+        severity: warning
+    tags:
+      - uzbekistan
+      - bank
+    metadata:
+      request_volume: very_low
+
+  - service_name: partner-durianpay-adapter
+    name: "DurianPay"
+    priority: normal
+    enabled: true
+    alerts:
+      - type: no_traffic
+        enabled: true
+        timeframe: 30m
+        notify:
+          - telegram
+        severity: warning
+      - type: traffic_change
+        enabled: true
+        change_percent: 50
+        direction: both
+        compare_window: 2h
+        severity: warning
+    tags:
+      - indonesia
+      - payment
+    metadata:
+      endpoints:
+        - path: /api/v1/partner/webhook/v1.0/transfer/notify
+          method: POST
+          p95_baseline: 0.080
+          description: "Transfer notification webhook"
+      request_volume: low
+
+  - service_name: partner-whooshpay-adapter
+    name: "WhooshPay"
+    priority: normal
+    enabled: true
+    alerts:
+      - type: traffic_appeared
+        enabled: true
+        timeframe: 30m
+        notify:
+          - telegram
+        severity: warning
+    tags:
+      - payment
+    metadata:
+      request_volume: very_low  # Only health checks observed
+
+  - service_name: partner-cnp-adapter
+    name: "CNP"
+    priority: normal
+    enabled: true
+    alerts:
+      - type: traffic_appeared
+        enabled: true
+        timeframe: 30m
+        notify:
+          - telegram
+        severity: warning
+    tags:
+      - payment
+      - card
+    metadata:
+      request_volume: very_low
+
+  # ============================================================
+  # CLIENT ADAPTERS: Клиентские адаптеры
+  # ============================================================
+
+  - service_name: client-tbank-xfer-adapter
+    name: "TBank Transfer"
+    priority: low
+    enabled: false  # DISABLED: traffic_appeared alerts too noisy
+    alerts:
+      - type: traffic_appeared
+        enabled: false  # DISABLED
+        timeframe: 10m
+        notify:
+          - telegram
+        severity: warning
+    tags:
+      - tbank
+      - transfer
+      - p2p
+    metadata:
+      endpoints:
+        - path: /api/v1/pull/{rdsId}
+          method: POST
+          p95_baseline: 0.146
+          description: "Pull request"
+        - path: /v3/transfer/check
+          method: POST
+          p95_baseline: 1.322
+          description: "Transfer check (slow)"
+        - path: /v3/transfer/confirm
+          method: POST
+          p95_baseline: 0.240
+          description: "Transfer confirm"
+        - path: /v3/transfer/state
+          method: POST
+          p95_baseline: 0.027
+          description: "Transfer state"
+      request_volume: medium  # ~60 pull requests
+
+# ============================================================
+# CORE SERVICES: Базовые сервисы (для общего мониторинга)
+# ============================================================
+
+core_services:
+  - service_name: processing
+    name: "Processing Core"
+    priority: critical
+    enabled: true
+    description: "Основной сервис обработки платежей"
+    key_endpoints:
+      - path: /api/v1/payments/{id}
+        methods: [GET, PATCH]
+        p95_get: 0.020
+        description: "Payment CRUD"
+      - path: /api/v1/intents
+        method: POST
+        p95: 0.711
+        description: "Payment intents"
+      - path: /api/v2/transactions
+        method: POST
+        p95: 0.668
+        description: "Transactions v2"
+      - path: /api/v1/disbursements/check
+        method: POST
+        p95: 13.319
+        description: "Disbursement check (SLOW - needs attention!)"
+      - path: /api/v1/refunds
+        method: POST
+        p95: 0.031
+        description: "Refunds"
+    alerts:
+      - type: no_traffic
+        timeframe: 3m
+        severity: critical
+      - type: latency_spike
+        endpoints:
+          - /api/v1/intents
+          - /api/v2/transactions
+        threshold_p95: 2.0
+        severity: warning
+
+  - service_name: callback-service
+    name: "Callback Service"
+    priority: critical
+    enabled: true
+    description: "Сервис колбэков"
+    key_endpoints:
+      - path: /api/v1/webhook/schedule
+        method: POST
+        p95: 0.002
+        description: "Webhook scheduling"
+    alerts:
+      - type: no_traffic
+        timeframe: 5m
+        severity: critical
+
+  - service_name: configuration-management
+    name: "Config Management"
+    priority: normal
+    enabled: true
+    key_endpoints:
+      - path: /api/v1/admin-accounts/oauth/authorize
+        method: POST
+        p95: 0.053
+      - path: /api/v1/partners/oauth/authorize
+        method: POST
+        p95: 0.049
+
+  - service_name: foreign-exchange
+    name: "FX Service"
+    priority: normal
+    enabled: true
+    key_endpoints:
+      - path: /api/v1/rates/searches
+        method: POST
+        p95: 0.016
+        description: "Rate searches"
+
+  - service_name: balance
+    name: "Balance Service"
+    priority: normal
+    enabled: true
+
+  - service_name: reconciliation
+    name: "Reconciliation"
+    priority: normal
+    enabled: true
+
+  - service_name: tokenization
+    name: "Tokenization"
+    priority: normal
+    enabled: true
+    key_endpoints:
+      - path: /api/v1/tokenize
+        method: POST
+        p95: 0.105
+      - path: /api/v1/detokenize
+        method: POST
+        p95: 0.062
+
+  - service_name: erp-adapter
+    name: "ERP Adapter"
+    priority: low
+    enabled: true
+    description: "ERP интеграция"
+
+  - service_name: backoffice
+    name: "Backoffice"
+    priority: low
+    enabled: true
+
+# ============================================================
+# LATENCY THRESHOLDS: Пороги задержки для алертов
+# Основано на P95 из CSV + запас 3x
+# ============================================================
+
+latency_thresholds:
+  default_p95_multiplier: 3.0  # Alert if P95 > baseline * 3
+  
+  critical_endpoints:
+    # Slow by nature - special thresholds
+    - path: /api/v1/disbursements/check
+      service: processing
+      baseline_p95: 13.319
+      alert_threshold: 30.0  # Alert if > 30s
+      description: "Known slow endpoint"
+    
+    - path: /api/v1/partner/disbursement/sbp/pam
+      service: partner-moneta-adapter
+      baseline_p95: 13.296
+      alert_threshold: 30.0
+      description: "PAM disbursement - known slow"
+    
+    - path: /v3/transfer/check
+      service: client-tbank-xfer-adapter
+      baseline_p95: 1.322
+      alert_threshold: 5.0
+      description: "TBank transfer check"
+    
+    # Fast endpoints - tighter thresholds
+    - path: /api/v1/payments/{id}
+      service: processing
+      baseline_p95: 0.020
+      alert_threshold: 0.5
+      description: "Payment lookup should be fast"
+    
+    - path: /api/v1/webhook/schedule
+      service: callback-service
+      baseline_p95: 0.002
+      alert_threshold: 0.1
+      description: "Webhook scheduling must be fast"
