@@ -1,0 +1,45 @@
+name: Deploy to Production
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:  # Ручной запуск из GitHub UI
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Deploy to server
+        uses: appleboy/ssh-action@v1.0.3
+        with:
+          host: ${{ secrets.SERVER_HOST }}
+          username: ${{ secrets.SERVER_USER }}
+          key: ${{ secrets.SSH_PRIVATE_KEY }}
+          script: |
+            cd /opt/dd_alerting
+            
+            # Pull latest changes
+            git pull origin main
+            
+            # Rebuild and restart
+            docker-compose down
+            docker-compose build --no-cache
+            docker-compose up -d
+            
+            # Health check
+            sleep 10
+            curl -f http://localhost:8000/health || exit 1
+            
+            echo "✅ Deployment successful!"
+
+      - name: Notify on success
+        if: success()
+        run: echo "🎉 Deployed successfully!"
+
+      - name: Notify on failure
+        if: failure()
+        run: echo "❌ Deployment failed!"
